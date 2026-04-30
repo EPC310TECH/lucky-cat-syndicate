@@ -1,0 +1,30 @@
+{
+  "name": "lucky-cat-syndicate",
+  "version": "1.0.0",
+  "description": "Complete NFT project with Python generator and Ethereum smart contracts",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network mainnet",
+    "set-base-uri:sepolia": "hardhat run scripts/setBaseURI.js --network sepolia",
+    "set-base-uri:mainnet": "hardhat run scripts/setBaseURI.js --network mainnet",
+    "reveal:sepolia": "hardhat run scripts/reveal.js --network sepolia",
+    "reveal:mainnet": "hardhat run scripts/reveal.js --network mainnet",
+    "set-sale:sepolia": "hardhat run scripts/setSale.js --network sepolia",
+    "set-sale:mainnet": "hardhat run scripts/setSale.js --network mainnet",
+    "merkle": "node scripts/createMerkleRoot.js",
+    "generator:validate": "cd nft-generator && python main.py validate",
+    "generator:generate": "cd nft-generator && python main.py generate",
+    "generator:rarity": "cd nft-generator && python main.py rarity",
+    "generator:status": "cd nft-generator && python main.py status"
+  },
+  "dependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@openzeppelin/contracts": "^4.9.6",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.10",
+    "merkletreejs": "^0.3.11",
+    "keccak256": "^1.0.6"
+  }
+}

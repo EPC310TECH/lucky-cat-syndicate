@@ -1,0 +1,594 @@
+{
+	"info": {
+		"_postman_id": "lucky-cat-syndicate-api",
+		"name": "Lucky Cat Syndicate - NFT Project API",
+		"description": "Complete API collection for testing Lucky Cat Syndicate NFT project including smart contract interactions, IPFS operations, and metadata management.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔗 Smart Contract API",
+			"item": [
+				{
+					"name": "📊 Get Contract Info",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x8da5cb5b\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get contract owner and basic information"
+					}
+				},
+				{
+					"name": "🎯 Get Collection Info",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x06fdde03\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get collection name, symbol, and description"
+					}
+				},
+				{
+					"name": "📈 Get Total Supply",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x18160ddd\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get total supply of NFTs"
+					}
+				},
+				{
+					"name": "💰 Get Mint Price",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x846c1cf2\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get current mint price"
+					}
+				},
+				{
+					"name": "🔍 Get Token URI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0xc87b56dd{{TOKEN_ID_HEX}}\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get metadata URI for specific token ID"
+					}
+				},
+				{
+					"name": "👤 Get Owner Of",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x6352211e{{TOKEN_ID_HEX}}\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get owner of specific token ID"
+					}
+				}
+			],
+			"description": "Smart contract read operations"
+		},
+		{
+			"name": "🚀 Transaction API",
+			"item": [
+				{
+					"name": "🎨 Mint Public",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_sendRawTransaction\",\n  \"params\": [\n    \"{{SIGNED_TRANSACTION}}\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Mint NFT to public sale"
+					}
+				},
+				{
+					"name": "📋 Mint Whitelist",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_sendRawTransaction\",\n  \"params\": [\n    \"{{SIGNED_TRANSACTION}}\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Mint NFT with whitelist proof"
+					}
+				},
+				{
+					"name": "🔧 Set Base URI",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_sendRawTransaction\",\n  \"params\": [\n    \"{{SIGNED_TRANSACTION}}\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Set base URI for metadata (owner only)"
+					}
+				},
+				{
+					"name": "🎭 Reveal Collection",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_sendRawTransaction\",\n  \"params\": [\n    \"{{SIGNED_TRANSACTION}}\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Reveal the collection (owner only)"
+					}
+				}
+			],
+			"description": "Smart contract write operations"
+		},
+		{
+			"name": "📦 IPFS API",
+			"item": [
+				{
+					"name": "📤 Upload File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "{{FILE_PATH}}"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/add",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "add"]
+						},
+						"description": "Upload file to IPFS"
+					}
+				},
+				{
+					"name": "📁 Upload Directory",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "{{DIRECTORY_PATH}}"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/add?recursive=true&wrap-with-directory=true",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "add"],
+							"query": [
+								{
+									"key": "recursive",
+									"value": "true"
+								},
+								{
+									"key": "wrap-with-directory",
+									"value": "true"
+								}
+							]
+						},
+						"description": "Upload directory to IPFS"
+					}
+				},
+				{
+					"name": "🔍 Get File",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{IPFS_GATEWAY_URL}}/ipfs/{{CID}}",
+							"host": ["{{IPFS_GATEWAY_URL}}"],
+							"path": ["ipfs", "{{CID}}"]
+						},
+						"description": "Retrieve file from IPFS"
+					}
+				},
+				{
+					"name": "📊 Pin File",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cid\": \"{{CID}}\"\n}"
+						},
+						"url": {
+							"raw": "{{PINATA_API_URL}}/pinFileToIPFS",
+							"host": ["{{PINATA_API_URL}}"],
+							"path": ["pinFileToIPFS"]
+						},
+						"description": "Pin file using Pinata service"
+					}
+				}
+			],
+			"description": "IPFS operations for file storage"
+		},
+		{
+			"name": "📊 Market APIs",
+			"item": [
+				{
+					"name": "🔍 OpenSea Collection",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/collections/{{COLLECTION_SLUG}}",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "collections", "{{COLLECTION_SLUG}}"]
+						},
+						"description": "Get collection data from OpenSea"
+					}
+				},
+				{
+					"name": "📈 OpenSea Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/collections/{{COLLECTION_SLUG}}/stats",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "collections", "{{COLLECTION_SLUG}}", "stats"]
+						},
+						"description": "Get collection statistics from OpenSea"
+					}
+				},
+				{
+					"name": "🎯 Get Listings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/listings/collection/{{COLLECTION_SLUG}}",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "listings", "collection", "{{COLLECTION_SLUG}}"]
+						},
+						"description": "Get active listings from OpenSea"
+					}
+				}
+			],
+			"description": "Marketplace API integrations"
+		},
+		{
+			"name": "🔧 Utility APIs",
+			"item": [
+				{
+					"name": "💰 Get ETH Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+							"host": ["api", "coingecko", "com"],
+							"path": ["api", "v3", "simple", "price"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "ethereum"
+								},
+								{
+									"key": "vs_currencies",
+									"value": "usd"
+								}
+							]
+						},
+						"description": "Get current ETH price in USD"
+					}
+				},
+				{
+					"name": "⛽ Get Gas Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=gastracker&action=gasoracle&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "gastracker"
+								},
+								{
+									"key": "action",
+									"value": "gasoracle"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Get current gas prices"
+					}
+				},
+				{
+					"name": "🔍 Get Transaction",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=proxy&action=eth_getTransactionByHash&txhash={{TX_HASH}}&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "proxy"
+								},
+								{
+									"key": "action",
+									"value": "eth_getTransactionByHash"
+								},
+								{
+									"key": "txhash",
+									"value": "{{TX_HASH}}"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Get transaction details"
+					}
+				},
+				{
+					"name": "📊 Get Transaction Receipt",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=proxy&action=eth_getTransactionReceipt&txhash={{TX_HASH}}&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "proxy"
+								},
+								{
+									"key": "action",
+									"value": "eth_getTransactionReceipt"
+								},
+								{
+									"key": "txhash",
+									"value": "{{TX_HASH}}"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Get transaction receipt"
+					}
+				}
+			],
+			"description": "Utility functions for blockchain operations"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Auto-generate token ID hex if not set",
+					"if (!pm.variables.get('TOKEN_ID_HEX') && pm.variables.get('TOKEN_ID')) {",
+					"    const tokenId = parseInt(pm.variables.get('TOKEN_ID'));",
+					"    const tokenHex = tokenId.toString(16).padStart(64, '0');",
+					"    pm.variables.set('TOKEN_ID_HEX', tokenHex);",
+					"}",
+					"",
+					"// Log request details for debugging",
+					"console.log('Request:', pm.info.requestName);",
+					"console.log('Environment:', pm.info.environmentName);"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Basic response validation",
+					"pm.test('Status code is 200', function () {",
+					"    pm.response.to.have.status(200);",
+					"});",
+					"",
+					"// Log response for debugging",
+					"console.log('Response:', pm.response.json());"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "CONTRACT_ADDRESS",
+			"value": "0x...",
+			"description": "Deployed smart contract address"
+		},
+		{
+			"key": "RPC_URL",
+			"value": "https://sepolia.infura.io/v3/YOUR_PROJECT_ID",
+			"description": "Ethereum RPC endpoint"
+		},
+		{
+			"key": "IPFS_API_URL",
+			"value": "http://localhost:5001",
+			"description": "Local IPFS API endpoint"
+		},
+		{
+			"key": "IPFS_GATEWAY_URL",
+			"value": "https://ipfs.io",
+			"description": "IPFS gateway for retrieving files"
+		},
+		{
+			"key": "PINATA_API_URL",
+			"value": "https://api.pinata.com",
+			"description": "Pinata API endpoint"
+		},
+		{
+			"key": "OPENSEA_API_KEY",
+			"value": "YOUR_OPENSEA_API_KEY",
+			"description": "OpenSea API key"
+		},
+		{
+			"key": "ETHERSCAN_API_KEY",
+			"value": "YOUR_ETHERSCAN_API_KEY",
+			"description": "Etherscan API key"
+		},
+		{
+			"key": "COLLECTION_SLUG",
+			"value": "lucky-cat-syndicate",
+			"description": "OpenSea collection slug"
+		},
+		{
+			"key": "TOKEN_ID",
+			"value": "1",
+			"description": "Token ID for testing"
+		},
+		{
+			"key": "TX_HASH",
+			"value": "0x...",
+			"description": "Transaction hash for testing"
+		}
+	]
+}

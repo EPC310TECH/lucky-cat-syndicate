@@ -1,0 +1,32 @@
+{
+  "name": "Lucky Cat Syndicate",
+  "description": "A modern lucky cat collectible from the official collection.",
+  "symbol": "LUCKY",
+  "supply": 1000,
+  "base_uri": "ipfs://REPLACE_WITH_CID/",
+  "image_format": "png",
+  "metadata_format": "json",
+  "start_token_id": 1,
+  "padding": 3,
+  "attributes": {
+    "display_type": "string",
+    "trait_count": true
+  },
+  "royalty": {
+    "bps": 250,
+    "payout_address": "0x0000000000000000000000000000000000000000"
+  },
+  "external_url": "https://luckycatsyndicate.com",
+  "generator_settings": {
+    "shuffle_traits": true,
+    "prevent_duplicates": true,
+    "validate_assets": true,
+    "generate_metadata": true,
+    "generate_rarity_report": true,
+    "output_format": {
+      "image_extension": ".png",
+      "metadata_extension": ".json",
+      "image_quality": 95
+    }
+  }
+}

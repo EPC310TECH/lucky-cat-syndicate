@@ -1,0 +1,137 @@
+{
+  "conflicts": [
+    {
+      "description": "Samurai Helmet cannot combine with Crown",
+      "traits": {
+        "headgear": ["Samurai Helmet", "Crown"]
+      }
+    },
+    {
+      "description": "Holographic Visor cannot combine with Pixel Shades",
+      "traits": {
+        "headgear": ["Holographic Visor", "Pixel Shades"]
+      }
+    },
+    {
+      "description": "Dragon Horns cannot combine with other headgear",
+      "traits": {
+        "headgear": ["Dragon Horns", "Samurai Helmet", "Crown", "Top Hat", "Beanie", "Flower Crown"]
+      }
+    },
+    {
+      "description": "Space Suit conflicts with traditional outfits",
+      "traits": {
+        "outfits": ["Space Suit", "Kimono", "Samurai Armor", "Wizard Robes", "Ninja Outfit", "Royal Robes"]
+      }
+    },
+    {
+      "description": "Business Suit conflicts with fantasy outfits",
+      "traits": {
+        "outfits": ["Business Suit", "Samurai Armor", "Wizard Robes", "Ninja Outfit", "Royal Robes"]
+      }
+    }
+  ],
+  "requirements": [
+    {
+      "description": "Full Samurai Armor should increase chance of Katana Prop",
+      "condition": {
+        "outfits": "Samurai Armor"
+      },
+      "effect": {
+        "props": {
+          "Katana": {
+            "weight_bonus": 20
+          }
+        }
+      }
+    },
+    {
+      "description": "Wizard Robes should increase chance of Magic Wand",
+      "condition": {
+        "outfits": "Wizard Robes"
+      },
+      "effect": {
+        "props": {
+          "Magic Wand": {
+            "weight_bonus": 15
+          }
+        }
+      }
+    },
+    {
+      "description": "Royal Robes should increase chance of Crown",
+      "condition": {
+        "outfits": "Royal Robes"
+      },
+      "effect": {
+        "headgear": {
+          "Crown": {
+            "weight_bonus": 25
+          }
+        }
+      }
+    }
+  ],
+  "restrictions": [
+    {
+      "description": "Effects should be limited to rare/legendary outputs",
+      "condition": {
+        "effects": ["None"]
+      },
+      "allowed_rarity": ["common", "uncommon"]
+    },
+    {
+      "description": "Max one headgear item (excluding None)",
+      "rule": "single_item_per_category",
+      "category": "headgear",
+      "exclude_none": true
+    },
+    {
+      "description": "Face must remain visible",
+      "rule": "face_visibility",
+      "blocked_combinations": [
+        {
+          "headgear": ["Samurai Helmet"],
+          "effects": ["Galaxy Swirl", "Holographic"]
+        }
+      ]
+    },
+    {
+      "description": "Rare effects should only appear with rare traits",
+      "condition": {
+        "effects": ["Holographic", "Rainbow Trail", "Galaxy Swirl", "Golden Shine"]
+      },
+      "requires": {
+        "any_of": {
+          "fur": ["Rainbow", "Golden", "Silver"],
+          "eyes": ["Laser Eyes", "Star Eyes"],
+          "headgear": ["Dragon Horns", "Crown"],
+          "outfits": ["Royal Robes", "Space Suit"]
+        }
+      }
+    }
+  ],
+  "layer_order": [
+    "backgrounds",
+    "base",
+    "fur",
+    "eyes",
+    "mouth",
+    "collars",
+    "outfits",
+    "headgear",
+    "props",
+    "effects"
+  ],
+  "canvas_size": {
+    "width": 1024,
+    "height": 1024
+  },
+  "rarity_tiers": {
+    "common": {"min_percent": 0, "max_percent": 50},
+    "uncommon": {"min_percent": 50, "max_percent": 80},
+    "rare": {"min_percent": 80, "max_percent": 95},
+    "epic": {"min_percent": 95, "max_percent": 99},
+    "legendary": {"min_percent": 99, "max_percent": 100}
+  }
+}
