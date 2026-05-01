@@ -1,0 +1,989 @@
+{
+	"info": {
+		"_postman_id": "lucky-cat-syndicate-flows",
+		"name": "Lucky Cat Syndicate - Complete NFT Flows",
+		"description": "Pre-built Postman flows for testing Lucky Cat Syndicate NFT project including health checks, IPFS operations, contract interactions, and minting workflows.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔍 Health Check Flow",
+			"item": [
+				{
+					"name": "Start",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Start of health check flow"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"// Health check started",
+									"console.log('Starting Lucky Cat Syndicate Health Check');",
+									"pm.globals.set('flow_start_time', new Date().toISOString());"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "💰 Get ETH Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+							"host": ["api", "coingecko", "com"],
+							"path": ["api", "v3", "simple", "price"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "ethereum"
+								},
+								{
+									"key": "vs_currencies",
+									"value": "usd"
+								}
+							]
+						},
+						"description": "Get current ETH price in USD"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('ETH price retrieved successfully', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.ethereum).to.have.property('usd');",
+									"    pm.environment.set('current_eth_price', response.ethereum.usd);",
+									"    console.log('ETH Price: $' + response.ethereum.usd);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "⛽ Get Gas Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=gastracker&action=gasoracle&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "gastracker"
+								},
+								{
+									"key": "action",
+									"value": "gasoracle"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Get current gas prices"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Gas price retrieved successfully', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.result).to.not.be.null;",
+									"    pm.expect(response.result).to.have.property('SafeGasPrice');",
+									"    pm.environment.set('safe_gas_price', response.result.SafeGasPrice);",
+									"    console.log('Safe Gas Price: ' + response.result.SafeGasPrice + ' Gwei');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "📊 Get Contract Info",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x8da5cb5b\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get contract owner information"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Contract info retrieved successfully', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const owner = '0x' + response.result.slice(26);",
+									"        pm.environment.set('contract_owner', owner);",
+									"        console.log('Contract Owner: ' + owner);",
+									"    } else {",
+									"        console.log('Contract not deployed or invalid address');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "✅ Health Check Complete",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://httpbin.org/json",
+							"host": ["httpbin", "org"],
+							"path": ["json"]
+						},
+						"description": "End of health check flow"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Health check completed', function () {",
+									"    const endTime = new Date().toISOString();",
+									"    const startTime = pm.globals.get('flow_start_time');",
+									"    console.log('Health Check completed at: ' + endTime);",
+									"    console.log('ETH Price: $' + pm.environment.get('current_eth_price'));",
+									"    console.log('Gas Price: ' + pm.environment.get('safe_gas_price') + ' Gwei');",
+									"    console.log('Contract Address: ' + pm.environment.get('CONTRACT_ADDRESS'));",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Basic health check flow to verify all systems are working"
+		},
+		{
+			"name": "📤 IPFS Test Flow",
+			"item": [
+				{
+					"name": "Start IPFS Test",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/version",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "version"]
+						},
+						"description": "Check if IPFS is running"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('IPFS is running', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response).to.have.property('Version');",
+									"    console.log('IPFS Version: ' + response.Version);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "📤 Upload Test File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "README.md"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/add",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "add"]
+						},
+						"description": "Upload a test file to IPFS"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('File uploaded successfully', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response).to.have.property('Hash');",
+									"    pm.environment.set('uploaded_cid', response.Hash);",
+									"    console.log('Uploaded CID: ' + response.Hash);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🔍 Retrieve Uploaded File",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{IPFS_GATEWAY_URL}}/ipfs/{{uploaded_cid}}",
+							"host": ["{{IPFS_GATEWAY_URL}}"],
+							"path": ["ipfs", "{{uploaded_cid}}"]
+						},
+						"description": "Retrieve the uploaded file from IPFS"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('File retrieved successfully', function () {",
+									"    pm.response.to.have.status(200);",
+									"    console.log('File retrieved from CID: ' + pm.environment.get('uploaded_cid'));",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name":📎 Pin File (Optional)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "pinata_api_key",
+								"value": "{{PINATA_API_KEY}}"
+							},
+							{
+								"key": "pinata_secret_api_key",
+								"value": "{{PINATA_SECRET_KEY}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"cid\": \"{{uploaded_cid}}\"\n}"
+						},
+						"url": {
+							"raw": "https://api.pinata.com/pinning/pinFileToIPFS",
+							"host": ["api", "pinata", "com"],
+							"path": ["pinning", "pinFileToIPFS"]
+						},
+						"description": "Pin the file using Pinata service"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('File pinned successfully', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        console.log('File pinned with Pinata');",
+									"    } else {",
+									"        console.log('Pinata pinning skipped or failed');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Test IPFS upload, retrieval, and pinning functionality"
+		},
+		{
+			"name": "🎯 Contract Interaction Flow",
+			"item": [
+				{
+					"name": "📊 Get Collection Info",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x06fdde03\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get collection name and symbol"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Collection info retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        console.log('Collection contract is accessible');",
+									"    } else {",
+									"        console.log('Collection not accessible');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "📈 Get Total Supply",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x18160ddd\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get total supply of NFTs"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Total supply retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const supply = parseInt(response.result, 16);",
+									"        pm.environment.set('total_supply', supply);",
+									"        console.log('Total Supply: ' + supply);",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "💰 Get Mint Price",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x846c1cf2\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get current mint price"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Mint price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const price = parseInt(response.result, 16);",
+									"        const priceEth = price / 1e18;",
+									"        pm.environment.set('mint_price_wei', price);",
+									"        pm.environment.set('mint_price_eth', priceEth);",
+									"        console.log('Mint Price: ' + priceEth + ' ETH');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🔍 Get Token URI (Test)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0xc87b56dd0000000000000000000000000000000000000000000000000000000000000001\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get token URI for token ID 1"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Token URI retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result && response.result !== '0x') {",
+									"        console.log('Token URI exists for token #1');",
+									"    } else {",
+									"        console.log('Token #1 not minted yet');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Test contract read operations and state queries"
+		},
+		{
+			"name": "🎨 Minting Test Flow",
+			"item": [
+				{
+					"name": "📋 Pre-Mint Checks",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_getBalance\",\n  \"params\": [\n    \"{{WALLET_ADDRESS}}\",\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Check wallet balance before minting"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Wallet balance checked', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const balance = parseInt(response.result, 16);",
+									"        const balanceEth = balance / 1e18;",
+									"        pm.environment.set('wallet_balance', balanceEth);",
+									"        console.log('Wallet Balance: ' + balanceEth + ' ETH');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🎯 Mint Public NFT",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_sendRawTransaction\",\n  \"params\": [\n    \"{{SIGNED_MINT_TRANSACTION}}\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Mint an NFT to public sale (requires signed transaction)"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Mint transaction sent', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        pm.environment.set('mint_tx_hash', response.result);",
+									"        console.log('Mint Transaction Hash: ' + response.result);",
+									"    } else {",
+									"        console.log('Mint failed - check signed transaction');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "⏳ Wait for Confirmation",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://httpbin.org/delay/10",
+							"host": ["httpbin", "org"],
+							"path": ["delay", "10"]
+						},
+						"description": "Wait 10 seconds for transaction confirmation"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Delay completed', function () {",
+									"    console.log('Waiting for transaction confirmation...');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🔍 Get Transaction Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=proxy&action=eth_getTransactionReceipt&txhash={{mint_tx_hash}}&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "proxy"
+								},
+								{
+									"key": "action",
+									"value": "eth_getTransactionReceipt"
+								},
+								{
+									"key": "txhash",
+									"value": "{{mint_tx_hash}}"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Check transaction receipt and status"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Transaction status checked', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const status = parseInt(response.result.status, 16);",
+									"        if (status === 1) {",
+									"            console.log('Transaction successful!');",
+									"            pm.environment.set('mint_success', true);",
+									"        } else {",
+									"            console.log('Transaction failed');",
+									"            pm.environment.set('mint_success', false);",
+									"        }",
+									"    } else {",
+									"        console.log('Transaction not found or pending');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🔍 Verify Minted Token",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x6352211e0000000000000000000000000000000000000000000000000000000000000001\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Verify ownership of minted token"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Token ownership verified', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result && response.result !== '0x') {",
+									"        const owner = '0x' + response.result.slice(26);",
+									"        pm.environment.set('token_owner', owner);",
+									"        console.log('Token #1 Owner: ' + owner);",
+									"    } else {",
+									"        console.log('Token #1 not found or minting failed');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Complete minting workflow from pre-check to verification"
+		},
+		{
+			"name": "📊 Market Monitoring Flow",
+			"item": [
+				{
+					"name": "📈 Get OpenSea Collection Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/collections/{{COLLECTION_SLUG}}/stats",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "collections", "{{COLLECTION_SLUG}}", "stats"]
+						},
+						"description": "Get collection statistics from OpenSea"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('OpenSea stats retrieved', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        console.log('OpenSea collection stats available');",
+									"    } else {",
+									"        console.log('Collection not found on OpenSea or API key issue');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "🎯 Get Active Listings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/listings/collection/{{COLLECTION_SLUG}}",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "listings", "collection", "{{COLLECTION_SLUG}}"]
+						},
+						"description": "Get active listings from OpenSea"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Listings retrieved', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        console.log('Active listings retrieved');",
+									"    } else {",
+									"        console.log('No active listings or API issue');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "💰 Get ETH Price (Market)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+							"host": ["api", "coingecko", "com"],
+							"path": ["api", "v3", "simple", "price"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "ethereum"
+								},
+								{
+									"key": "vs_currencies",
+									"value": "usd"
+								}
+							]
+						},
+						"description": "Get current ETH price for market analysis"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Market ETH price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('market_eth_price', response.ethereum.usd);",
+									"    console.log('Market ETH Price: $' + response.ethereum.usd);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "📊 Market Summary",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://httpbin.org/json",
+							"host": ["httpbin", "org"],
+							"path": ["json"]
+						},
+						"description": "Market monitoring summary"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Market monitoring complete', function () {",
+									"    console.log('=== Market Summary ===');",
+									"    console.log('ETH Price: $' + pm.environment.get('market_eth_price'));",
+									"    console.log('Collection: ' + pm.environment.get('COLLECTION_SLUG'));",
+									"    console.log('Contract: ' + pm.environment.get('CONTRACT_ADDRESS'));",
+									"    console.log('=====================');",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Monitor market data and collection performance"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global pre-request script",
+					"console.log('Starting request: ' + pm.info.requestName);",
+					"console.log('Environment: ' + pm.info.environmentName);",
+					"",
+					"// Auto-generate token ID hex if needed",
+					"if (!pm.variables.get('TOKEN_ID_HEX') && pm.variables.get('TOKEN_ID')) {",
+					"    const tokenId = parseInt(pm.variables.get('TOKEN_ID'));",
+					"    const tokenHex = tokenId.toString(16).padStart(64, '0');",
+					"    pm.variables.set('TOKEN_ID_HEX', tokenHex);",
+					"}"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"// Global test script",
+					"pm.test('Request completed successfully', function () {",
+					"    pm.response.to.have.status(200);",
+					"});",
+					"",
+					"// Log response for debugging",
+					"console.log('Response for ' + pm.info.requestName + ':');",
+					"if (pm.response.code === 200) {",
+					"    console.log('✅ Success');",
+					"} else {",
+					"    console.log('❌ Failed with status: ' + pm.response.code);",
+					"}"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "CONTRACT_ADDRESS",
+			"value": "0x...",
+			"description": "Deployed smart contract address"
+		},
+		{
+			"key": "RPC_URL",
+			"value": "https://sepolia.infura.io/v3/YOUR_PROJECT_ID",
+			"description": "Ethereum RPC endpoint"
+		},
+		{
+			"key": "IPFS_API_URL",
+			"value": "http://localhost:5001",
+			"description": "IPFS API endpoint"
+		},
+		{
+			"key": "IPFS_GATEWAY_URL",
+			"value": "https://ipfs.io",
+			"description": "IPFS gateway for retrieving files"
+		},
+		{
+			"key": "PINATA_API_URL",
+			"value": "https://api.pinata.com",
+			"description": "Pinata API endpoint"
+		},
+		{
+			"key": "OPENSEA_API_KEY",
+			"value": "YOUR_OPENSEA_API_KEY",
+			"description": "OpenSea API key"
+		},
+		{
+			"key": "ETHERSCAN_API_KEY",
+			"value": "YOUR_ETHERSCAN_API_KEY",
+			"description": "Etherscan API key"
+		},
+		{
+			"key": "COLLECTION_SLUG",
+			"value": "lucky-cat-syndicate",
+			"description": "OpenSea collection slug"
+		},
+		{
+			"key": "TOKEN_ID",
+			"value": "1",
+			"description": "Token ID for testing"
+		},
+		{
+			"key": "TX_HASH",
+			"value": "0x...",
+			"description": "Transaction hash for testing"
+		},
+		{
+			"key": "WALLET_ADDRESS",
+			"value": "0x...",
+			"description": "Your wallet address for testing"
+		},
+		{
+			"key": "SIGNED_MINT_TRANSACTION",
+			"value": "0x...",
+			"description": "Signed mint transaction (requires external signing)"
+		},
+		{
+			"key": "PINATA_API_KEY",
+			"value": "YOUR_PINATA_API_KEY",
+			"description": "Pinata API key"
+		},
+		{
+			"key": "PINATA_SECRET_KEY",
+			"value": "YOUR_PINATA_SECRET_KEY",
+			"description": "Pinata secret API key"
+		}
+	]
+}

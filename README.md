@@ -1,4 +1,9 @@
-# Lucky Cat Syndicate - Complete NFT Project
+# 🐱 Lucky Cat Syndicate - Complete NFT Project
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://python.org)
+[![Node.js Version](https://img.shields.io/badge/node.js-16%2B-green.svg)](https://nodejs.org)
+[![Solidity Version](https://img.shields.io/badge/solidity-0.8.24-black.svg)](https://soliditylang.org)
 
 A comprehensive NFT project combining advanced Python-based generation with modern Ethereum smart contracts for creating unique Maneki-neko lucky cat collectibles.
 

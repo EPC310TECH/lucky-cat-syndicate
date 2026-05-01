@@ -1,0 +1,571 @@
+{
+	"info": {
+		"_postman_id": "lucky-cat-syndicate-flows-corrected",
+		"name": "Lucky Cat Syndicate - NFT API Collection",
+		"description": "Complete API collection for Lucky Cat Syndicate NFT project with proper flow structure",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "🔍 Health Check Requests",
+			"item": [
+				{
+					"name": "Start Health Check",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://httpbin.org/json",
+							"host": ["httpbin", "org"],
+							"path": ["json"]
+						},
+						"description": "Start health check flow"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Health check started', function () {",
+									"    console.log('Starting Lucky Cat Syndicate Health Check');",
+									"    pm.globals.set('flow_start_time', new Date().toISOString());",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get ETH Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+							"host": ["api", "coingecko", "com"],
+							"path": ["api", "v3", "simple", "price"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "ethereum"
+								},
+								{
+									"key": "vs_currencies",
+									"value": "usd"
+								}
+							]
+						},
+						"description": "Get current ETH price"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('ETH price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.ethereum).to.have.property('usd');",
+									"    pm.environment.set('current_eth_price', response.ethereum.usd);",
+									"    console.log('ETH Price: $' + response.ethereum.usd);",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Gas Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.etherscan.io/api?module=gastracker&action=gasoracle&apikey={{ETHERSCAN_API_KEY}}",
+							"host": ["api", "etherscan", "io"],
+							"path": ["api"],
+							"query": [
+								{
+									"key": "module",
+									"value": "gastracker"
+								},
+								{
+									"key": "action",
+									"value": "gasoracle"
+								},
+								{
+									"key": "apikey",
+									"value": "{{ETHERSCAN_API_KEY}}"
+								}
+							]
+						},
+						"description": "Get current gas prices"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Gas price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.expect(response.result).to.have.property('SafeGasPrice');",
+									"    pm.environment.set('safe_gas_price', response.result.SafeGasPrice);",
+									"    console.log('Safe Gas Price: ' + response.result.SafeGasPrice + ' Gwei');",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Check Contract Status",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x06fdde03\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Check if contract is deployed"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Contract status checked', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result && response.result !== '0x') {",
+									"        console.log('✅ Contract is deployed and accessible');",
+									"        pm.environment.set('contract_deployed', true);",
+									"    } else {",
+									"        console.log('❌ Contract not deployed or inaccessible');",
+									"        pm.environment.set('contract_deployed', false);",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Health check requests for system verification"
+		},
+		{
+			"name": "📤 IPFS Operations",
+			"item": [
+				{
+					"name": "Check IPFS Status",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/version",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "version"]
+						},
+						"description": "Check if IPFS is running"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('IPFS status checked', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        console.log('✅ IPFS is running - Version: ' + response.Version);",
+									"        pm.environment.set('ipfs_running', true);",
+									"    } else {",
+									"        console.log('❌ IPFS is not running');",
+									"        pm.environment.set('ipfs_running', false);",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Upload Test File",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "README.md"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{IPFS_API_URL}}/api/v0/add",
+							"host": ["{{IPFS_API_URL}}"],
+							"path": ["api", "v0", "add"]
+						},
+						"description": "Upload test file to IPFS"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('File uploaded to IPFS', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        pm.expect(response).to.have.property('Hash');",
+									"        pm.environment.set('uploaded_cid', response.Hash);",
+									"        console.log('✅ File uploaded - CID: ' + response.Hash);",
+									"    } else {",
+									"        console.log('❌ Upload failed');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Retrieve Uploaded File",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{IPFS_GATEWAY_URL}}/ipfs/{{uploaded_cid}}",
+							"host": ["{{IPFS_GATEWAY_URL}}"],
+							"path": ["ipfs", "{{uploaded_cid}}"]
+						},
+						"description": "Retrieve file from IPFS"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('File retrieved from IPFS', function () {",
+									"    if (pm.response.code === 200) {",
+									"        console.log('✅ File retrieved successfully from CID: ' + pm.environment.get('uploaded_cid'));",
+									"    } else {",
+									"        console.log('❌ File retrieval failed');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "IPFS file operations"
+		},
+		{
+			"name": "🎯 Contract Interactions",
+			"item": [
+				{
+					"name": "Get Collection Info",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x06fdde03\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get collection name and symbol"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Collection info retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result && response.result !== '0x') {",
+									"        console.log('✅ Collection contract is accessible');",
+									"    } else {",
+									"        console.log('❌ Collection not accessible');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Total Supply",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x18160ddd\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get total supply of NFTs"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Total supply retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const supply = parseInt(response.result, 16);",
+									"        pm.environment.set('total_supply', supply);",
+									"        console.log('✅ Total Supply: ' + supply);",
+									"    } else {",
+									"        console.log('❌ Could not retrieve total supply');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Mint Price",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"eth_call\",\n  \"params\": [\n    {\n      \"to\": \"{{CONTRACT_ADDRESS}}\",\n      \"data\": \"0x846c1cf2\"\n    },\n    \"latest\"\n  ],\n  \"id\": 1\n}"
+						},
+						"url": {
+							"raw": "{{RPC_URL}}",
+							"host": ["{{RPC_URL}}"]
+						},
+						"description": "Get current mint price"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Mint price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    if (response.result) {",
+									"        const price = parseInt(response.result, 16);",
+									"        const priceEth = price / 1e18;",
+									"        pm.environment.set('mint_price_wei', price);",
+									"        pm.environment.set('mint_price_eth', priceEth);",
+									"        console.log('✅ Mint Price: ' + priceEth + ' ETH');",
+									"    } else {",
+									"        console.log('❌ Could not retrieve mint price');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Smart contract read operations"
+		},
+		{
+			"name": "📊 Market Data",
+			"item": [
+				{
+					"name": "Get OpenSea Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-KEY",
+								"value": "{{OPENSEA_API_KEY}}"
+							}
+						],
+						"url": {
+							"raw": "https://api.opensea.io/api/v2/collections/{{COLLECTION_SLUG}}/stats",
+							"host": ["api", "opensea", "io"],
+							"path": ["api", "v2", "collections", "{{COLLECTION_SLUG}}", "stats"]
+						},
+						"description": "Get OpenSea collection statistics"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('OpenSea stats retrieved', function () {",
+									"    if (pm.response.code === 200) {",
+									"        const response = pm.response.json();",
+									"        console.log('✅ OpenSea collection stats available');",
+									"    } else {",
+									"        console.log('❌ Collection not found on OpenSea or API key issue');",
+									"    }",
+									"});"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Get Market ETH Price",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://api.coingecko.com/api/v3/simple/price?ids=ethereum&vs_currencies=usd",
+							"host": ["api", "coingecko", "com"],
+							"path": ["api", "v3", "simple", "price"],
+							"query": [
+								{
+									"key": "ids",
+									"value": "ethereum"
+								},
+								{
+									"key": "vs_currencies",
+									"value": "usd"
+								}
+							]
+						},
+						"description": "Get current ETH price for market analysis"
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Market ETH price retrieved', function () {",
+									"    pm.response.to.have.status(200);",
+									"    const response = pm.response.json();",
+									"    pm.environment.set('market_eth_price', response.ethereum.usd);",
+									"    console.log('✅ Market ETH Price: $' + response.ethereum.usd);",
+									"});"
+								]
+							}
+						}
+					]
+				}
+			],
+			"description": "Market data and statistics"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"console.log('=== Request Start ===');",
+					"console.log('Request: ' + pm.info.requestName);",
+					"console.log('Environment: ' + pm.info.environmentName);",
+					"console.log('Time: ' + new Date().toISOString());",
+					"console.log('====================');"
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					"console.log('=== Response End ===');",
+					"if (pm.response.code === 200) {",
+					"    console.log('✅ Success: ' + pm.info.requestName);",
+					"} else {",
+					"    console.log('❌ Failed: ' + pm.info.requestName + ' (' + pm.response.code + ')');",
+					"}",
+					"console.log('==================');"
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "CONTRACT_ADDRESS",
+			"value": "0x...",
+			"description": "Deployed smart contract address"
+		},
+		{
+			"key": "RPC_URL",
+			"value": "https://sepolia.infura.io/v3/YOUR_PROJECT_ID",
+			"description": "Ethereum RPC endpoint"
+		},
+		{
+			"key": "IPFS_API_URL",
+			"value": "http://localhost:5001",
+			"description": "IPFS API endpoint"
+		},
+		{
+			"key": "IPFS_GATEWAY_URL",
+			"value": "https://ipfs.io",
+			"description": "IPFS gateway for retrieving files"
+		},
+		{
+			"key": "OPENSEA_API_KEY",
+			"value": "YOUR_OPENSEA_API_KEY",
+			"description": "OpenSea API key"
+		},
+		{
+			"key": "ETHERSCAN_API_KEY",
+			"value": "YOUR_ETHERSCAN_API_KEY",
+			"description": "Etherscan API key"
+		},
+		{
+			"key": "COLLECTION_SLUG",
+			"value": "lucky-cat-syndicate",
+			"description": "OpenSea collection slug"
+		},
+		{
+			"key": "TOKEN_ID",
+			"value": "1",
+			"description": "Token ID for testing"
+		},
+		{
+			"key": "WALLET_ADDRESS",
+			"value": "0x...",
+			"description": "Your wallet address"
+		}
+	]
+}

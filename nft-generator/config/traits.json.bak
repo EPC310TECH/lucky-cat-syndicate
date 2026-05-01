@@ -1,0 +1,377 @@
+{
+  "backgrounds": [
+    {
+      "name": "Tokyo Skyline",
+      "file": "tokyo_skyline.png",
+      "weight": 15
+    },
+    {
+      "name": "Zen Garden",
+      "file": "zen_garden.png",
+      "weight": 20
+    },
+    {
+      "name": "Cherry Blossom",
+      "file": "cherry_blossom.png",
+      "weight": 25
+    },
+    {
+      "name": "Night Market",
+      "file": "night_market.png",
+      "weight": 15
+    },
+    {
+      "name": "Golden Temple",
+      "file": "golden_temple.png",
+      "weight": 10
+    },
+    {
+      "name": "Neon City",
+      "file": "neon_city.png",
+      "weight": 8
+    },
+    {
+      "name": "Mystic Clouds",
+      "file": "mystic_clouds.png",
+      "weight": 5
+    },
+    {
+      "name": "Galaxy",
+      "file": "galaxy.png",
+      "weight": 2
+    }
+  ],
+  "base": [
+    {
+      "name": "Classic Pose",
+      "file": "classic_pose.png",
+      "weight": 50
+    },
+    {
+      "name": "Sitting Pose",
+      "file": "sitting_pose.png",
+      "weight": 30
+    },
+    {
+      "name": "Standing Pose",
+      "file": "standing_pose.png",
+      "weight": 20
+    }
+  ],
+  "fur": [
+    {
+      "name": "White",
+      "file": "white.png",
+      "weight": 40
+    },
+    {
+      "name": "Black",
+      "file": "black.png",
+      "weight": 25
+    },
+    {
+      "name": "Calico",
+      "file": "calico.png",
+      "weight": 15
+    },
+    {
+      "name": "Golden",
+      "file": "golden.png",
+      "weight": 10
+    },
+    {
+      "name": "Silver",
+      "file": "silver.png",
+      "weight": 8
+    },
+    {
+      "name": "Rainbow",
+      "file": "rainbow.png",
+      "weight": 2
+    }
+  ],
+  "eyes": [
+    {
+      "name": "Normal Eyes",
+      "file": "normal_eyes.png",
+      "weight": 35
+    },
+    {
+      "name": "Happy Eyes",
+      "file": "happy_eyes.png",
+      "weight": 25
+    },
+    {
+      "name": "Sleepy Eyes",
+      "file": "sleepy_eyes.png",
+      "weight": 15
+    },
+    {
+      "name": "Wink",
+      "file": "wink.png",
+      "weight": 10
+    },
+    {
+      "name": "Heart Eyes",
+      "file": "heart_eyes.png",
+      "weight": 8
+    },
+    {
+      "name": "Star Eyes",
+      "file": "star_eyes.png",
+      "weight": 5
+    },
+    {
+      "name": "Laser Eyes",
+      "file": "laser_eyes.png",
+      "weight": 2
+    }
+  ],
+  "mouth": [
+    {
+      "name": "Neutral",
+      "file": "neutral.png",
+      "weight": 30
+    },
+    {
+      "name": "Smile",
+      "file": "smile.png",
+      "weight": 25
+    },
+    {
+      "name": "Grin",
+      "file": "grin.png",
+      "weight": 15
+    },
+    {
+      "name": "Tongue Out",
+      "file": "tongue_out.png",
+      "weight": 10
+    },
+    {
+      "name": "Fish",
+      "file": "fish.png",
+      "weight": 8
+    },
+    {
+      "name": "Gold Coin",
+      "file": "gold_coin.png",
+      "weight": 5
+    },
+    {
+      "name": "Diamond",
+      "file": "diamond.png",
+      "weight": 2
+    }
+  ],
+  "collars": [
+    {
+      "name": "None",
+      "file": "none.png",
+      "weight": 40
+    },
+    {
+      "name": "Red Collar",
+      "file": "red_collar.png",
+      "weight": 20
+    },
+    {
+      "name": "Blue Collar",
+      "file": "blue_collar.png",
+      "weight": 15
+    },
+    {
+      "name": "Gold Bell",
+      "file": "gold_bell.png",
+      "weight": 10
+    },
+    {
+      "name": "Diamond Collar",
+      "file": "diamond_collar.png",
+      "weight": 5
+    },
+    {
+      "name": "Rainbow Collar",
+      "file": "rainbow_collar.png",
+      "weight": 3
+    }
+  ],
+  "headgear": [
+    {
+      "name": "None",
+      "file": "none.png",
+      "weight": 50
+    },
+    {
+      "name": "Samurai Helmet",
+      "file": "samurai_helmet.png",
+      "weight": 8
+    },
+    {
+      "name": "Crown",
+      "file": "crown.png",
+      "weight": 5
+    },
+    {
+      "name": "Top Hat",
+      "file": "top_hat.png",
+      "weight": 10
+    },
+    {
+      "name": "Beanie",
+      "file": "beanie.png",
+      "weight": 12
+    },
+    {
+      "name": "Holographic Visor",
+      "file": "holographic_visor.png",
+      "weight": 3
+    },
+    {
+      "name": "Pixel Shades",
+      "file": "pixel_shades.png",
+      "weight": 4
+    },
+    {
+      "name": "Flower Crown",
+      "file": "flower_crown.png",
+      "weight": 6
+    },
+    {
+      "name": "Dragon Horns",
+      "file": "dragon_horns.png",
+      "weight": 2
+    }
+  ],
+  "outfits": [
+    {
+      "name": "None",
+      "file": "none.png",
+      "weight": 35
+    },
+    {
+      "name": "Kimono",
+      "file": "kimono.png",
+      "weight": 15
+    },
+    {
+      "name": "Samurai Armor",
+      "file": "samurai_armor.png",
+      "weight": 8
+    },
+    {
+      "name": "Business Suit",
+      "file": "business_suit.png",
+      "weight": 12
+    },
+    {
+      "name": "Hoodie",
+      "file": "hoodie.png",
+      "weight": 10
+    },
+    {
+      "name": "Space Suit",
+      "file": "space_suit.png",
+      "weight": 5
+    },
+    {
+      "name": "Wizard Robes",
+      "file": "wizard_robes.png",
+      "weight": 6
+    },
+    {
+      "name": "Ninja Outfit",
+      "file": "ninja_outfit.png",
+      "weight": 7
+    },
+    {
+      "name": "Royal Robes",
+      "file": "royal_robes.png",
+      "weight": 2
+    }
+  ],
+  "props": [
+    {
+      "name": "None",
+      "file": "none.png",
+      "weight": 45
+    },
+    {
+      "name": "Gold Coin",
+      "file": "gold_coin_prop.png",
+      "weight": 15
+    },
+    {
+      "name": "Katana",
+      "file": "katana.png",
+      "weight": 8
+    },
+    {
+      "name": "Magic Wand",
+      "file": "magic_wand.png",
+      "weight": 6
+    },
+    {
+      "name": "Lucky Charm",
+      "file": "lucky_charm.png",
+      "weight": 10
+    },
+    {
+      "name": "Crystal Ball",
+      "file": "crystal_ball.png",
+      "weight": 5
+    },
+    {
+      "name": "Fan",
+      "file": "fan.png",
+      "weight": 7
+    },
+    {
+      "name": "Lantern",
+      "file": "lantern.png",
+      "weight": 4
+    }
+  ],
+  "effects": [
+    {
+      "name": "None",
+      "file": "none.png",
+      "weight": 70
+    },
+    {
+      "name": "Sparkle",
+      "file": "sparkle.png",
+      "weight": 10
+    },
+    {
+      "name": "Glow",
+      "file": "glow.png",
+      "weight": 8
+    },
+    {
+      "name": "Aura",
+      "file": "aura.png",
+      "weight": 5
+    },
+    {
+      "name": "Holographic",
+      "file": "holographic.png",
+      "weight": 3
+    },
+    {
+      "name": "Rainbow Trail",
+      "file": "rainbow_trail.png",
+      "weight": 2
+    },
+    {
+      "name": "Galaxy Swirl",
+      "file": "galaxy_swirl.png",
+      "weight": 1
+    },
+    {
+      "name": "Golden Shine",
+      "file": "golden_shine.png",
+      "weight": 1
+    }
+  ]
+}
